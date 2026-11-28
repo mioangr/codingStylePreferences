@@ -26,9 +26,9 @@ The name of the selftest function should be as the name of the new function with
 The synthetic data should first contain typical data and then corner cases (special cases of data or data combinations) to make the test more robust.
 
 
-- Closing braces or parenthesis:
-  Ideally the closing element should be at the same ident as the opening element.
-  Avoid having the closing element (bracket or parenthesis) at the same ident as the command it started it. For example:
+- Closing braces or brackets or parenthesis:
+  Ideally the closing element should be at the next ident as the command that opens it.
+  Avoid having the closing element at the same ident as the command it started it. For example:
   Instead of
   ```
   raise ConnectionError(
@@ -41,14 +41,15 @@ The synthetic data should first contain typical data and then corner cases (spec
     f"Failed to connect to database '{self.filename}': {e}"
     ) from e
   ```
-  or even better, keep it in the same line as the text is not too long:
+  where ") from e" is idented one level to the right. 
+  Or even better, keep it in the same line as the text is not too long:
   ```
   raise ConnectionError( f"Failed to connect to database '{self.filename}': {e}") from e
   ```
   
 
 ### General Principles for Python
-- Add type hints where practical.
+
 - Use explicit imports:
   ```
   import pandas, numpy, tensorflow
@@ -57,7 +58,12 @@ The synthetic data should first contain typical data and then corner cases (spec
   import numpy as np
   import tensorflow as tf
   ```
-  
+  Never use the syntax (from ... import ... )
+  from A import B
+
+- Use type hints in function arguments and return types.  
+Use type hints also when defining variabled.
+
 - use the full namespace when accessing functions, e.g. tensorflow.keras
 
 - Use pathlib instead of os.path.
